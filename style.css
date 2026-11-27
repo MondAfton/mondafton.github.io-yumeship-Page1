@@ -1,0 +1,291 @@
+/* 基礎設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(135deg, #fdf2f8 0%, #fae8ff 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* 電腦版雙欄外框 */
+.layout-container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+/* 左側欄總寬度控制 */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 小巧的個人名片設計 */
+.profile-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 20px 16px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(217, 70, 239, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    text-align: center;
+}
+
+/* 小證件照框 */
+.id-photo-small {
+    width: 80px;
+    height: 100px;
+    margin: 0 auto 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #f5d0fe;
+}
+
+.id-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.sub-title {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.info-tags-small {
+    font-size: 0.8rem;
+    color: #86198f;
+    background: #fae8ff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* 左側整齊的超連結按鈕 */
+.link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.link-btn {
+    display: block;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #86198f;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    border: 1px solid #f5d0fe;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.link-btn:hover {
+    background: #d946ef;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(217, 70, 239, 0.25);
+}
+
+/* 當前分頁高亮 */
+.link-btn.active {
+    background: #d946ef;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(217, 70, 239, 0.25);
+}
+
+/* 右側主要內容區 */
+.main-content {
+    flex: 1;
+}
+
+.content-box {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 36px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(217, 70, 239, 0.08);
+}
+
+.content-box h2 {
+    margin-bottom: 16px;
+    color: #0f172a;
+    border-bottom: 2px solid #fae8ff;
+    padding-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+/* 頁面標題卡片 */
+.page-header {
+    margin-bottom: 20px;
+    padding: 24px 32px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+/* 主題小卡網格 */
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* 單張卡片樣式 */
+.topic-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(217, 70, 239, 0.1);
+}
+
+.topic-card h3 {
+    color: #0f172a;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-desc {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.topic-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.topic-card li {
+    color: #334155;
+    font-size: 0.95rem;
+    padding: 4px 0;
+    border-bottom: 1px solid #f8fafc;
+}
+
+/* 📱 手機版自動變形 */
+@media (max-width: 768px) {
+    .layout-container {
+        flex-direction: column;
+        margin: 20px auto;
+        gap: 20px;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+
+    .link-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .link-list a:last-child:nth-child(odd) {
+        grid-column: span 2;
+    }
+}
+
+/* 圖片小卡網格排版（電腦版自動多欄排列） */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* 單張圖片小卡設計 */
+.image-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(217, 70, 239, 0.15);
+}
+
+/* 圖片容器（自動適應圖片原始比例，不裁切） */
+.img-container {
+    width: 100%;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: auto; /* 保持圖片原本的高寬比例，菜單或長圖才不會被卡掉 */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* 滑鼠移到卡片上時，圖片微微放大特效 */
+.image-card:hover .img-container img {
+    transform: scale(1.03);
+}
+
+/* 圖片下方文字區域 */
+.image-card-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.image-card-content h3 {
+    color: #0f172a;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.image-card-content p {
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
